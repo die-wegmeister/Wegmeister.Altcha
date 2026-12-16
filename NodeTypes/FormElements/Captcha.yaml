@@ -2,6 +2,12 @@
 'Neos.Form.Builder:FormElement':
   abstract: true
 
+'Neos.Form.Builder:RequiredCheckboxMixin':
+  abstract: true
+
+'Neos.Form.Builder:DefaultValueMixin':
+  abstract: true
+
 'Wegmeister.Altcha:Captcha':
   superTypes:
     'Neos.Form.Builder:FormElement': true
