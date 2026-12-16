@@ -1,0 +1,18 @@
+{namespace altcha=Wegmeister\Altcha\ViewHelpers}
+<f:layout name="Neos.Form:Field" />
+<f:section name="field">
+	<altcha:widget
+		property="{element.identifier}"
+		id="{element.uniqueIdentifier}"
+		class="{element.properties.elementClassAttribute}"
+		challenge="{f:uri.action(package: 'Wegmeister.Altcha', controller: 'Challenge', action: 'index', format: 'json', useMainRequest: true)}"
+		auto="{element.properties.auto}"
+		display="{element.properties.display}"
+		type="{element.properties.type}"
+		language="{element.properties.language}"
+	/>
+	<noscript>{f:translate(id: 'noscript', source: 'Form', package: 'Wegmeister.Altcha', value: 'Please enable JavaScript to submit this form.')}</noscript>
+	<f:if condition="{element.renderingOptions.includeScript}">
+		<script type="module" src="{f:uri.resource(path: 'JavaScript/Altcha.js', package: 'Wegmeister.Altcha')}"></script>
+	</f:if>
+</f:section>

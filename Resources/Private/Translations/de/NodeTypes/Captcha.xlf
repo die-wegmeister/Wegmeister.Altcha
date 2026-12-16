@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file original="" product-name="Wegmeister.Altcha" source-language="en" target-language="de" datatype="plaintext">
+		<body>
+			<trans-unit id="ui.label" xml:space="preserve">
+				<source>Captcha (ALTCHA)</source>
+				<target>Captcha (ALTCHA)</target>
+			</trans-unit>
+			<trans-unit id="properties.auto" xml:space="preserve">
+				<source>Start of the verification</source>
+				<target>Start der Prüfung</target>
+			</trans-unit>
+			<trans-unit id="properties.auto.selectBoxEditor.values.off" xml:space="preserve">
+				<source>When the visitor ticks the box</source>
+				<target>Wenn Besucher das Häkchen setzen</target>
+			</trans-unit>
+			<trans-unit id="properties.auto.selectBoxEditor.values.onfocus" xml:space="preserve">
+				<source>When a form field is focused</source>
+				<target>Sobald ein Formularfeld ausgewählt wird</target>
+			</trans-unit>
+			<trans-unit id="properties.auto.selectBoxEditor.values.onload" xml:space="preserve">
+				<source>When the page is loaded</source>
+				<target>Beim Laden der Seite</target>
+			</trans-unit>
+			<trans-unit id="properties.auto.selectBoxEditor.values.onsubmit" xml:space="preserve">
+				<source>When the form is submitted</source>
+				<target>Beim Absenden des Formulars</target>
+			</trans-unit>
+			<trans-unit id="properties.display" xml:space="preserve">
+				<source>Display</source>
+				<target>Darstellung</target>
+			</trans-unit>
+			<trans-unit id="properties.display.selectBoxEditor.values.standard" xml:space="preserve">
+				<source>Inside the form</source>
+				<target>Im Formular</target>
+			</trans-unit>
+			<trans-unit id="properties.display.selectBoxEditor.values.floating" xml:space="preserve">
+				<source>Floating next to the submit button</source>
+				<target>Schwebend am Absenden-Button</target>
+			</trans-unit>
+			<trans-unit id="properties.display.selectBoxEditor.values.bar" xml:space="preserve">
+				<source>Bar at the bottom of the window</source>
+				<target>Leiste am unteren Fensterrand</target>
+			</trans-unit>
+			<trans-unit id="properties.display.selectBoxEditor.values.overlay" xml:space="preserve">
+				<source>Overlay</source>
+				<target>Overlay</target>
+			</trans-unit>
+			<trans-unit id="properties.type" xml:space="preserve">
+				<source>Type of the input</source>
+				<target>Art des Eingabefelds</target>
+			</trans-unit>
+			<trans-unit id="properties.type.selectBoxEditor.values.checkbox" xml:space="preserve">
+				<source>Checkbox</source>
+				<target>Checkbox</target>
+			</trans-unit>
+			<trans-unit id="properties.type.selectBoxEditor.values.switch" xml:space="preserve">
+				<source>Switch</source>
+				<target>Schalter</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

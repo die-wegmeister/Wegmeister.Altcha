@@ -1,0 +1,74 @@
+# Declared here as well, so the package also works without Neos.Form.Builder
+'Neos.Form.Builder:FormElement':
+  abstract: true
+
+'Wegmeister.Altcha:Captcha':
+  superTypes:
+    'Neos.Form.Builder:FormElement': true
+    # The captcha is always required and never has a default value
+    'Neos.Form.Builder:RequiredCheckboxMixin': false
+    'Neos.Form.Builder:DefaultValueMixin': false
+  ui:
+    label: i18n
+    icon: 'icon-shield'
+    group: 'form.custom'
+    inspector:
+      groups:
+        'formElement':
+          icon: 'icon-shield'
+  properties:
+    'label':
+      defaultValue: 'Captcha'
+    'auto':
+      type: string
+      defaultValue: 'onfocus'
+      ui:
+        label: i18n
+        reloadIfChanged: true
+        inspector:
+          group: 'formElement'
+          editor: 'Neos.Neos/Inspector/Editors/SelectBoxEditor'
+          editorOptions:
+            values:
+              'off':
+                label: i18n
+              'onfocus':
+                label: i18n
+              'onload':
+                label: i18n
+              'onsubmit':
+                label: i18n
+    'display':
+      type: string
+      defaultValue: 'standard'
+      ui:
+        label: i18n
+        reloadIfChanged: true
+        inspector:
+          group: 'formElement'
+          editor: 'Neos.Neos/Inspector/Editors/SelectBoxEditor'
+          editorOptions:
+            values:
+              'standard':
+                label: i18n
+              'floating':
+                label: i18n
+              'bar':
+                label: i18n
+              'overlay':
+                label: i18n
+    'type':
+      type: string
+      defaultValue: 'checkbox'
+      ui:
+        label: i18n
+        reloadIfChanged: true
+        inspector:
+          group: 'formElement'
+          editor: 'Neos.Neos/Inspector/Editors/SelectBoxEditor'
+          editorOptions:
+            values:
+              'checkbox':
+                label: i18n
+              'switch':
+                label: i18n

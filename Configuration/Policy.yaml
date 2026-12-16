@@ -1,0 +1,11 @@
+# Neos denies access to all controllers by default, but every visitor needs a challenge
+privilegeTargets:
+  'Neos\Flow\Security\Authorization\Privilege\Method\MethodPrivilege':
+    'Wegmeister.Altcha:Challenge':
+      matcher: 'method(Wegmeister\Altcha\Controller\ChallengeController->indexAction())'
+
+roles:
+  'Neos.Flow:Everybody':
+    privileges:
+      - privilegeTarget: 'Wegmeister.Altcha:Challenge'
+        permission: GRANT

@@ -1,0 +1,5 @@
+# Signatures of the challenges that have already been used.
+# The lifetime is set per entry.
+Wegmeister_Altcha_UsedChallenges:
+  frontend: Neos\Cache\Frontend\StringFrontend
+  backend: Neos\Cache\Backend\FileBackend

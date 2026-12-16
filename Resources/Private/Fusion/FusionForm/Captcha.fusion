@@ -1,0 +1,44 @@
+##
+# Form field for Neos.Fusion.Form.
+# The schema of the field has to use the validator 'Wegmeister.Altcha:IsValid'.
+##
+prototype(Wegmeister.Altcha:FusionForm.Captcha) < prototype(Neos.Fusion.Form:Component.Field) {
+    # off, onfocus, onload or onsubmit
+    auto = 'onfocus'
+    # standard, floating, bar, overlay or invisible
+    display = 'standard'
+    # checkbox or switch
+    type = 'checkbox'
+    # Defaults to the language of the page
+    language = null
+    # Set this to false if you load the widget yourself
+    includeScript = true
+
+    challengeUri = Neos.Fusion:UriBuilder {
+        package = 'Wegmeister.Altcha'
+        controller = 'Challenge'
+        action = 'index'
+        format = 'json'
+    }
+
+    # The empty hidden input registers the field as trusted property. As soon as the challenge is
+    # solved, the widget adds its own input with the same name, which takes precedence.
+    renderer = afx`
+        <input type="hidden" name={field.getName()} value="" />
+        <altcha-widget
+            name={field.getName()}
+            challenge={props.challengeUri}
+            auto={props.auto}
+            display={props.display}
+            type={props.type}
+            language={props.language}
+            {...props.attributes}
+        ></altcha-widget>
+        <noscript>{Translation.translate('noscript', 'Please enable JavaScript to submit this form.', [], 'Form', 'Wegmeister.Altcha')}</noscript>
+        <script
+            @if.includeScript={props.includeScript}
+            type="module"
+            src={StaticResource.uri('Wegmeister.Altcha', 'Public/JavaScript/Altcha.js')}
+        ></script>
+    `
+}

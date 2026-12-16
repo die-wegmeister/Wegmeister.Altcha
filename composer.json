@@ -1,0 +1,30 @@
+{
+    "description": "ALTCHA captcha for Neos.Form, Neos.Form.Builder and Neos.Fusion.Form",
+    "type": "neos-package",
+    "name": "wegmeister/altcha",
+    "require": {
+        "neos/flow": "*",
+        "neos/form": "*",
+        "altcha-org/altcha": "^2.5"
+    },
+    "suggest": {
+        "neos/form-builder": "Adds the captcha as a form element for editors in the Neos backend",
+        "neos/fusion-form": "Allows to use the captcha in Fusion forms"
+    },
+    "autoload": {
+        "psr-4": {
+            "Wegmeister\\Altcha\\": "Classes/"
+        }
+    },
+    "extra": {
+        "neos": {
+            "package-key": "Wegmeister.Altcha",
+            "loading-order": {
+                "after": [
+                    "neos/form-builder",
+                    "neos/fusion-form"
+                ]
+            }
+        }
+    }
+}

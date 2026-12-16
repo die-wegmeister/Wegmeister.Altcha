@@ -1,0 +1,9 @@
+Wegmeister\Altcha\Service\AltchaService:
+  properties:
+    usedChallengesCache:
+      object:
+        factoryObjectName: Neos\Flow\Cache\CacheManager
+        factoryMethodName: getCache
+        arguments:
+          1:
+            value: Wegmeister_Altcha_UsedChallenges

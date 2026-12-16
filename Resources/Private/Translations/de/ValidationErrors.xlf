@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file original="" product-name="Wegmeister.Altcha" source-language="en" target-language="de" datatype="plaintext">
+		<body>
+			<trans-unit id="1221560910" xml:space="preserve">
+				<source>Please confirm that you are not a robot.</source>
+				<target>Bitte bestätigen Sie, dass Sie kein Roboter sind.</target>
+			</trans-unit>
+			<trans-unit id="1797494400" xml:space="preserve">
+				<source>Please confirm that you are not a robot.</source>
+				<target>Bitte bestätigen Sie, dass Sie kein Roboter sind.</target>
+			</trans-unit>
+			<trans-unit id="1797494401" xml:space="preserve">
+				<source>The captcha verification failed or has expired. Please try again.</source>
+				<target>Die Captcha-Prüfung ist fehlgeschlagen oder abgelaufen. Bitte versuchen Sie es erneut.</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

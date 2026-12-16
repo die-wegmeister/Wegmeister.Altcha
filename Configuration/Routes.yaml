@@ -1,0 +1,8 @@
+- name: 'Create a new challenge'
+  uriPattern: 'altcha/challenge'
+  httpMethods: ['GET']
+  defaults:
+    '@package': 'Wegmeister.Altcha'
+    '@controller': 'Challenge'
+    '@action': 'index'
+    '@format': 'json'

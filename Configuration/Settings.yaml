@@ -1,0 +1,58 @@
+Wegmeister:
+  Altcha:
+    # Secret used to sign the challenges. If it is empty, the secret is derived from the
+    # encryption key of Flow (Data/Persistent/EncryptionKey).
+    hmacSecret: ''
+
+    challenge:
+      # A challenge has to be solved and submitted within this time
+      expiresAfterSeconds: 1800
+      # PBKDF2 iterations per attempt
+      cost: 5000
+      # The browser needs a random number of attempts between these two values.
+      # Higher values make it more expensive for bots, but slower for visitors.
+      minCounter: 2000
+      maxCounter: 5000
+
+  # Only relevant if Wegmeister.DatabaseStorage is installed.
+  # String keys are used on purpose, numeric keys would overwrite the defaults.
+  DatabaseStorage:
+    nodeTypesIgnoredInFinisher:
+      'Wegmeister.Altcha:Captcha': 'Wegmeister.Altcha:Captcha'
+    nodeTypesIgnoredInExport:
+      'Wegmeister.Altcha:Captcha': 'Wegmeister.Altcha:Captcha'
+
+Neos:
+  Flow:
+    mvc:
+      routes:
+        'Wegmeister.Altcha':
+          position: 'before Neos.Neos'
+
+  Form:
+    presets:
+      default:
+        formElementTypes:
+          'Wegmeister.Altcha:Captcha':
+            superTypes:
+              'Neos.Form:FormElement': true
+            implementationClassName: Wegmeister\Altcha\FormElements\Captcha
+            properties:
+              auto: onfocus
+              display: standard
+              type: checkbox
+            renderingOptions:
+              templatePathPattern: 'resource://Wegmeister.Altcha/Private/Form/Captcha.html'
+              validationErrorTranslationPackage: Wegmeister.Altcha
+              # Set this to false if you load the widget yourself
+              includeScript: true
+
+  Neos:
+    fusion:
+      autoInclude:
+        'Wegmeister.Altcha': true
+    userInterface:
+      translation:
+        autoInclude:
+          'Wegmeister.Altcha':
+            - 'NodeTypes/*'

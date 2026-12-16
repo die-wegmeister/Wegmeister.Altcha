@@ -1,0 +1,10 @@
+##
+# Form element for Neos.Form.Builder.
+# The defaults are defined in the preset of Neos.Form, see Settings.yaml.
+##
+prototype(Wegmeister.Altcha:Captcha.Definition) < prototype(Neos.Form.Builder:FormElement.Definition) {
+    formElementType = 'Wegmeister.Altcha:Captcha'
+
+    # The form element always brings its own validator
+    required = false
+}
