@@ -1,26 +1,27 @@
 # Wegmeister.Altcha
 
-Captcha für Neos-Formulare auf Basis von [ALTCHA](https://altcha.org). Der Browser löst im Hintergrund eine
-Rechenaufgabe (Proof of Work), der Server prüft das Ergebnis mit
-[altcha-lib-php](https://github.com/altcha-org/altcha-lib-php). Es werden keine externen Dienste aufgerufen und keine
-Cookies gesetzt, ein Account oder API-Key ist nicht nötig.
+Captcha for Neos forms based on [ALTCHA](https://altcha.org). The browser solves a computational task in the background
+(proof of work), and the server verifies the result with
+[altcha-lib-php](https://github.com/altcha-org/altcha-lib-php). No external services are called, no cookies are set, and
+no account or API key is needed.
 
-Unterstützt werden:
+Supported form packages:
 
-- [Neos.Form.Builder](#neosformbuilder): Formulare, die im Neos-Backend gepflegt werden
-- [Neos.Form](#neosform): Formulare aus YAML oder PHP
-- [Neos.Fusion.Form](#neosfusionform): Formulare in Fusion
+- [Neos.Form.Builder](#neosformbuilder): forms maintained in the Neos backend
+- [Neos.Form](#neosform): forms defined in YAML or PHP
+- [Neos.Fusion.Form](#neosfusionform): forms written in Fusion
 
-## Einrichtung
+## Setup
 
-1. Das Package und die PHP-Bibliothek in der `composer.json` des Projekts eintragen. Liegt das Package unter
-   `DistributionPackages/`:
+1. Add the package to the `composer.json` of your project. If the package is located in `DistributionPackages/`:
 
    ```json
    "wegmeister/altcha": "@dev"
    ```
 
-2. Installieren, Caches leeren und die JavaScript-Dateien veröffentlichen:
+   The PHP library `altcha-org/altcha` is installed as a dependency.
+
+2. Install it, flush the caches and publish the JavaScript files:
 
    ```sh
    composer update wegmeister/altcha altcha-org/altcha
@@ -28,30 +29,27 @@ Unterstützt werden:
    ./flow resource:publish --collection static
    ```
 
-   In diesem Projekt steht beides schon in der `composer.lock`, hier reicht `ddev composer install` statt
-   `composer update`. Die `flow`-Befehle mit `ddev exec` davor ausführen.
+3. Check that `https://<domain>/altcha/challenge` returns JSON containing `parameters` and `signature`.
 
-3. Prüfen, ob `https://<domain>/altcha/challenge` ein JSON mit `parameters` und `signature` ausgibt.
+4. Add the captcha to your form, see below.
 
-4. Das Captcha in das Formular einbauen, siehe unten.
+The package registers its routes, access rights (`Policy.yaml`), Fusion and NodeTypes itself.
 
-Routen, Zugriffsrechte (`Policy.yaml`), Fusion und NodeTypes bindet das Package selbst ein.
+### Requirements
 
-### Voraussetzungen
+- **HTTPS:** The widget only works over HTTPS or on `localhost`.
+- **JavaScript:** The form cannot be submitted without JavaScript. Visitors see a notice in that case.
+- **Content Security Policy:** `'self'` is sufficient for `script-src`, `style-src`, `connect-src` and `worker-src`.
+  `unsafe-inline` and `blob:` are not needed.
 
-- **HTTPS:** Das Widget funktioniert nur über HTTPS oder auf `localhost`.
-- **JavaScript:** Ohne JavaScript lässt sich das Formular nicht absenden. Besucher sehen dann einen Hinweis.
-- **Content Security Policy:** `'self'` genügt für `script-src`, `style-src`, `connect-src` und `worker-src`.
-  `unsafe-inline` und `blob:` sind nicht nötig.
-
-## Verwendung
+## Usage
 
 ### Neos.Form.Builder
 
-Im Backend das Element **Captcha (ALTCHA)** aus der Gruppe „Custom Form Elements“ in das Formular einfügen. Im Inspector
-lassen sich Start der Prüfung, Darstellung und Art des Eingabefelds einstellen.
+In the backend, add the element **Captcha (ALTCHA)** from the group "Custom Form Elements" to the form. The start of the
+verification, the display and the type of the input can be set in the inspector.
 
-Das Captcha ist immer ein Pflichtfeld, ein zusätzlicher Validator ist nicht nötig.
+The captcha is always required, so no additional validator is needed.
 
 ### Neos.Form
 
@@ -65,14 +63,14 @@ renderables:
       - type: 'Wegmeister.Altcha:Captcha'
         identifier: captcha
         label: Captcha
-        # Optional, siehe "Optionen des Widgets"
+        # Optional, see "Widget options"
         properties:
           auto: onfocus
           display: standard
           type: checkbox
 ```
 
-Andere Standardwerte für alle Formulare:
+To change the defaults for all forms:
 
 ```yaml
 Neos:
@@ -85,12 +83,12 @@ Neos:
               auto: onsubmit
 ```
 
-Beim Form Builder haben die Werte aus dem Inspector Vorrang.
+With the Form Builder, the values from the inspector take precedence.
 
 ### Neos.Fusion.Form
 
-Das Feld braucht zwei Teile: die Ausgabe im Formular **und** den Validator im Schema. Ohne den Validator wird das Captcha
-angezeigt, aber nicht geprüft. Der Feldname (hier `captcha`) muss an beiden Stellen gleich sein.
+The field needs two parts: the output in the form **and** the validator in the schema. Without the validator, the captcha
+is displayed but not checked. The field name (`captcha` in this example) must be the same in both places.
 
 ```
 prototype(Vendor.Site:ContactForm) < prototype(Neos.Fusion.Form:Runtime.RuntimeForm) {
@@ -109,29 +107,29 @@ prototype(Vendor.Site:ContactForm) < prototype(Neos.Fusion.Form:Runtime.RuntimeF
 }
 ```
 
-Eine eigene Fehlermeldung nimmt der Validator als Option entgegen:
-`.validator('Wegmeister.Altcha:IsValid', {errorMessage: 'Bitte versuchen Sie es erneut.'})`
+The validator accepts a custom error message as an option:
+`.validator('Wegmeister.Altcha:IsValid', {errorMessage: 'Please try again.'})`
 
-### Mehrseitige Formulare
+### Multi-page forms
 
-Das Captcha gehört auf die **letzte Seite mit Eingabefeldern**. Geprüft wird nur die Seite, auf der es steht: Auf einer
-früheren Seite könnte ein Bot es einmal lösen und danach die letzte Seite beliebig oft absenden.
+The captcha belongs on the **last page with input fields**. It is only checked on the page it is placed on: if it were on
+an earlier page, a bot could solve it once and then submit the last page as often as it likes.
 
-### Optionen des Widgets
+### Widget options
 
-| Option     | Werte                                                   | Standard             |
+| Option     | Values                                                  | Default              |
 | ---------- | ------------------------------------------------------- | -------------------- |
 | `auto`     | `off`, `onfocus`, `onload`, `onsubmit`                  | `onfocus`            |
 | `display`  | `standard`, `floating`, `bar`, `overlay`, `invisible`   | `standard`           |
 | `type`     | `checkbox`, `switch`                                    | `checkbox`           |
-| `language` | Sprachkürzel, zum Beispiel `de`                         | `lang` des `<html>`  |
+| `language` | Language code, for example `de`                         | `lang` of `<html>`   |
 
-- `auto` legt fest, wann die Prüfung startet: beim Anhaken (`off`), sobald ein Feld des Formulars ausgewählt wird
-  (`onfocus`), beim Laden der Seite (`onload`) oder beim Absenden (`onsubmit`).
-- `invisible` nur zusammen mit `onfocus`, `onload` oder `onsubmit` verwenden. Mit `off` kann das Captcha nicht gelöst
-  werden. Im Inspector wird `invisible` deshalb nicht angeboten.
+- `auto` defines when the verification starts: when the visitor ticks the box (`off`), as soon as a form field is focused
+  (`onfocus`), when the page is loaded (`onload`) or when the form is submitted (`onsubmit`).
+- Only use `invisible` together with `onfocus`, `onload` or `onsubmit`. With `off`, the captcha cannot be solved. This is
+  why `invisible` is not available in the inspector.
 
-## Konfiguration
+## Configuration
 
 ```yaml
 Wegmeister:
@@ -144,15 +142,16 @@ Wegmeister:
       maxCounter: 5000
 ```
 
-| Einstellung                  | Bedeutung                                                                              |
+| Setting                      | Meaning                                                                                |
 | ---------------------------- | -------------------------------------------------------------------------------------- |
-| `hmacSecret`                 | Schlüssel, mit dem die Aufgaben signiert werden                                        |
-| `expiresAfterSeconds`        | So lange ist eine Aufgabe gültig, einschließlich der Zeit zum Ausfüllen des Formulars  |
-| `cost`                       | Rechenaufwand pro Versuch (PBKDF2-Iterationen)                                         |
-| `minCounter`, `maxCounter`   | Der Browser braucht eine zufällige Anzahl Versuche zwischen diesen Werten              |
+| `hmacSecret`                 | Secret used to sign the challenges                                                     |
+| `expiresAfterSeconds`        | How long a challenge is valid, including the time needed to fill in the form           |
+| `cost`                       | Computational effort per attempt (PBKDF2 iterations)                                   |
+| `minCounter`, `maxCounter`   | The browser needs a random number of attempts between these values                     |
 
-**Schlüssel:** Ohne `hmacSecret` wird er aus dem Encryption Key von Flow (`Data/Persistent/EncryptionKey`) abgeleitet. Das
-reicht in der Regel aus. Ein eigener Schlüssel gehört nicht ins Git, sondern in eine Umgebungsvariable:
+**Secret:** If `hmacSecret` is empty, the secret is derived from the encryption key of Flow
+(`Data/Persistent/EncryptionKey`). This is usually sufficient. If you use your own secret, keep it out of Git and put it in
+an environment variable:
 
 ```yaml
 Wegmeister:
@@ -160,17 +159,17 @@ Wegmeister:
     hmacSecret: '%env:ALTCHA_HMAC_SECRET%'
 ```
 
-Ein passender Wert lässt sich mit `openssl rand -hex 32` erzeugen.
+You can generate a suitable value with `openssl rand -hex 32`.
 
-**Schwierigkeit:** Höhere Werte bei `minCounter` und `maxCounter` machen Spam teurer, verlängern aber auch die Wartezeit,
-vor allem auf älteren Smartphones. Ein höherer Wert bei `cost` belastet zusätzlich den Server, weil er für jede neue
-Aufgabe einen Versuch selbst berechnet.
+**Difficulty:** Higher values for `minCounter` and `maxCounter` make spam more expensive, but also increase the waiting
+time, especially on older smartphones. A higher `cost` also puts more load on the server, because it computes one attempt
+itself for every new challenge.
 
-## Anpassung
+## Customization
 
-### Aussehen
+### Appearance
 
-Farben und Abstände lassen sich über CSS-Variablen ändern:
+Colors and spacing can be changed with CSS variables:
 
 ```css
 :root {
@@ -180,58 +179,58 @@ Farben und Abstände lassen sich über CSS-Variablen ändern:
 }
 ```
 
-Alle Variablen stehen am Anfang von `Resources/Public/JavaScript/Vendor/altcha/altcha.css`.
+All variables are listed at the top of `Resources/Public/JavaScript/Vendor/altcha/altcha.css`.
 
-### Texte und Sprachen
+### Texts and languages
 
-Fehlermeldungen gibt es auf Deutsch, Englisch und Tschechisch (`cs` und `cz`) unter `Resources/Private/Translations`. Die
-Texte im Widget kommen von ALTCHA. Für eine weitere Sprache:
+Error messages are available in German, English and Czech (`cs` and `cz`) in `Resources/Private/Translations`. The texts
+inside the widget are provided by ALTCHA. To add another language:
 
-1. Die Datei `dist/i18n/<sprache>.js` aus dem npm-Paket `altcha` nach `Resources/Public/JavaScript/Vendor/altcha/i18n/`
-   kopieren und in `Resources/Public/JavaScript/Altcha.js` importieren.
-2. Die Dateien `Form.xlf` und `ValidationErrors.xlf` übersetzen.
+1. Copy the file `dist/i18n/<language>.js` from the npm package `altcha` to
+   `Resources/Public/JavaScript/Vendor/altcha/i18n/` and import it in `Resources/Public/JavaScript/Altcha.js`.
+2. Translate the files `Form.xlf` and `ValidationErrors.xlf`.
 
-### Eigenes JavaScript-Bundle
+### Custom JavaScript bundle
 
-Wer das Widget selbst einbindet, schaltet das Script des Packages ab: bei Neos.Form und Neos.Form.Builder mit
-`renderingOptions.includeScript: false` im Preset, bei Neos.Fusion.Form mit `includeScript={false}`. Das eigene Bundle muss
-dann auch den Worker für `PBKDF2/SHA-256` registrieren.
+If you include the widget yourself, disable the script of this package: with `renderingOptions.includeScript: false` in
+the preset for Neos.Form and Neos.Form.Builder, or with `includeScript={false}` for Neos.Fusion.Form. Your own bundle then
+also has to register the worker for `PBKDF2/SHA-256`.
 
-## Funktionsweise
+## How it works
 
-1. Das Widget holt unter `/altcha/challenge` eine signierte Aufgabe. Weil das erst im Browser passiert, darf die Seite mit
-   dem Formular gecacht werden.
-2. Der Browser löst die Aufgabe und schreibt das Ergebnis in ein verstecktes Feld.
-3. Beim Absenden prüft `Service/AltchaService.php` Signatur, Ablaufzeit und Lösung.
-4. Jede Aufgabe gilt nur einmal. Benutzte Signaturen liegen bis zum Ablauf im Cache `Wegmeister_Altcha_UsedChallenges`.
-   Enthält ein anderes Feld einen Fehler, muss das Captcha deshalb neu gelöst werden.
+1. The widget fetches a signed challenge from `/altcha/challenge`. As this only happens in the browser, the page
+   containing the form can be cached.
+2. The browser solves the challenge and writes the result to a hidden field.
+3. When the form is submitted, `Service/AltchaService.php` checks the signature, the expiry time and the solution.
+4. Each challenge can only be used once. Used signatures are kept in the cache `Wegmeister_Altcha_UsedChallenges` until
+   they expire. This means that the captcha has to be solved again if another field contains an error.
 
-Bei Neos.Form und Neos.Form.Builder wird das Ergebnis nicht im Formularstatus gespeichert, das Feld ist in Finishern also
-leer. `Wegmeister.DatabaseStorage` ignoriert Captcha-Felder aus dem Form Builder vollständig.
+With Neos.Form and Neos.Form.Builder, the result is not stored in the form state, so the field is empty in finishers.
+`Wegmeister.DatabaseStorage` ignores captcha fields from the Form Builder completely.
 
-Läuft die Website auf mehreren Servern, brauchen alle denselben Schlüssel und ein gemeinsames Cache-Backend, zum Beispiel
-Redis.
+If the website runs on multiple servers, they all need the same secret and a shared cache backend, for example Redis.
 
-## Fehlersuche
+## Troubleshooting
 
-| Problem                                    | Ursache                                                                               |
+| Problem                                    | Cause                                                                                 |
 | ------------------------------------------ | ------------------------------------------------------------------------------------- |
-| Das Widget erscheint nicht                 | `Altcha.js` fehlt: `./flow resource:publish --collection static` ausführen            |
-| „Secure context (HTTPS) required“          | Die Seite wird ohne HTTPS aufgerufen                                                  |
-| `/altcha/challenge` liefert 401 oder 404   | Caches leeren. Bei 404 prüfen, ob eine andere Route oder der Webserver die URL abfängt |
-| Die Prüfung schlägt immer fehl             | Server mit unterschiedlichen Schlüsseln, oder die Aufgabe ist abgelaufen              |
+| The widget does not appear                 | `Altcha.js` is missing: run `./flow resource:publish --collection static`             |
+| "Secure context (HTTPS) required"          | The page is accessed without HTTPS                                                    |
+| `/altcha/challenge` returns 401 or 404     | Flush the caches. For a 404, check whether another route or the web server intercepts the URL |
+| The verification always fails              | The servers use different secrets, or the challenge has expired                       |
 
-## Entwicklung
+## Development
 
-Unit-Tests:
+Unit tests:
 
 ```sh
-ddev exec bin/phpunit -c Build/BuildEssentials/PhpUnit/UnitTests.xml DistributionPackages/Wegmeister.Altcha/Tests/Unit
+bin/phpunit -c Build/BuildEssentials/PhpUnit/UnitTests.xml DistributionPackages/Wegmeister.Altcha/Tests/Unit
 ```
 
-### Widget aktualisieren
+### Updating the widget
 
-Das Widget liegt in Version **3.9.0** im Package. `altcha-org/altcha` ab Version 2 braucht das Widget ab Version 3.
+The package contains version **3.9.0** of the widget. `altcha-org/altcha` version 2 and later requires version 3 or later
+of the widget.
 
 ```sh
 npm pack altcha@3.9.0 && tar -xzf altcha-3.9.0.tgz
@@ -240,7 +239,7 @@ cp package/dist/external/altcha.min.js package/dist/external/altcha.css package/
 cp package/dist/i18n/{cs,de}.js $TARGET/i18n/
 ```
 
-Dabei die Versionsnummer anpassen, auch hier in der README. Verwendet wird die Variante `external`, weil sie ohne
-Inline-Styles und `blob:`-Worker auskommt.
+Adjust the version number when updating, including in this README. The `external` variant is used because it works without
+inline styles and `blob:` workers.
 
-Das Widget steht unter der MIT-Lizenz, siehe `Resources/Public/JavaScript/Vendor/altcha/LICENSE.txt`.
+The widget is licensed under the MIT License, see `Resources/Public/JavaScript/Vendor/altcha/LICENSE.txt`.
