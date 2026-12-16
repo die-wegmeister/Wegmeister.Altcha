@@ -1,5 +1,8 @@
 # Wegmeister.Altcha
 
+> [!WARNING]
+> This package is in public beta. Some of the options will likely be removed in v1.
+
 Captcha for Neos forms based on [ALTCHA](https://altcha.org). The browser solves a computational task in the background
 (proof of work), and the server verifies the result with
 [altcha-lib-php](https://github.com/altcha-org/altcha-lib-php). No external services are called, no cookies are set, and
